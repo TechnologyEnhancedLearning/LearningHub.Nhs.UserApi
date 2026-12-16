@@ -208,7 +208,12 @@
         [Route("AddLoginToLoginType")]
         public async Task<IActionResult> AddLoginToLoginType([FromBody] UserLoginType userLoginType)
         {
-            return this.Ok(this.elfhUserService.AddLoginToLoginType(userLoginType));
+            await this.elfhUserService.AddLoginToLoginType(userLoginType);
+
+            return this.Ok(new ApiResponse
+            {
+                Success = true,
+            });
         }
 
         // GET api/ElfhUser/GetCurrentUserBasicDetails/
